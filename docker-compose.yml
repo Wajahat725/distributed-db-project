@@ -1,0 +1,14 @@
+services:
+  mongo-baseline:
+    image: mongo:7.0
+    container_name: mongo-baseline
+    ports:
+      - "27017:27017"
+    volumes:
+      - ./data-baseline:/data/db
+    networks:
+      - mongonet
+
+networks:
+  mongonet:
+    driver: bridge

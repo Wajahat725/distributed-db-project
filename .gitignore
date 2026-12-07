@@ -1,0 +1,5 @@
+data-baseline/
+*.csv
+__pycache__/
+*.pyc
+distributed-db-project/
