@@ -41,6 +41,7 @@ def worker_process(client_id, duration, sample_sids, result_queue):
 
     latencies = []
     ops = 0
+    errors = 0
     stop_time = time.time() + duration
 
     while time.time() < stop_time:
@@ -76,11 +77,12 @@ def worker_process(client_id, duration, sample_sids, result_queue):
             latencies.append(latency)
             ops += 1
         except Exception:
-            pass
+            errors += 1
 
     result_queue.put({
         "client_id": client_id,
         "ops": ops,
+        "errors": errors,
         "latencies": latencies
     })
 
@@ -103,10 +105,12 @@ def run_benchmark(num_clients, sample_sids):
 
     all_latencies = []
     total_ops = 0
+    total_errors = 0
     for _ in range(num_clients):
         result = result_queue.get()
         all_latencies.extend(result["latencies"])
         total_ops += result["ops"]
+        total_errors += result["errors"]
 
     for p in processes:
         p.join()
@@ -124,7 +128,8 @@ def run_benchmark(num_clients, sample_sids):
         "throughput": round(throughput, 2),
         "avg_latency": round(avg_latency, 2),
         "p95_latency": round(p95_latency, 2),
-        "total_ops": total_ops
+        "total_ops": total_ops,
+        "errors": total_errors
     }
 
 
@@ -136,14 +141,14 @@ if __name__ == "__main__":
     for c in CAMPUSES:
         print(f"   {c}: sampled {len(sample_sids[c])} real sids")
 
-    print(f"{'Clients':<10} {'Throughput':<15} {'Avg Latency':<15} {'P95 Latency':<15} {'Total Ops':<15}")
-    print("-" * 75)
+    print(f"{'Clients':<10} {'Throughput':<15} {'Avg Latency':<15} {'P95 Latency':<15} {'Total Ops':<15} {'Errors':<10}")
+    print("-" * 85)
 
     results = []
     for c in [1, 4, 8, 16]:
         r = run_benchmark(c, sample_sids)
         results.append(r)
-        print(f"{r['clients']:<10} {r['throughput']:<15} {r['avg_latency']:<15} {r['p95_latency']:<15} {r['total_ops']:<15}")
+        print(f"{r['clients']:<10} {r['throughput']:<15} {r['avg_latency']:<15} {r['p95_latency']:<15} {r['total_ops']:<15} {r['errors']:<10}")
 
     print("\nBenchmark complete.")
 
@@ -152,7 +157,7 @@ if __name__ == "__main__":
     path = f"results/{name}_results.csv"
 
     with open(path, "w", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=["clients", "throughput", "avg_latency", "p95_latency", "total_ops"])
+        writer = csv.DictWriter(f, fieldnames=["clients", "throughput", "avg_latency", "p95_latency", "total_ops", "errors"])
         writer.writeheader()
         writer.writerows(results)
 
