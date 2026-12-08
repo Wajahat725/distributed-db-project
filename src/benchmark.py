@@ -4,6 +4,8 @@ import multiprocessing
 from pymongo import MongoClient
 import statistics
 import csv
+import os
+import sys
 
 MONGO_URI = "mongodb://localhost:27017/?maxPoolSize=100"
 DURATION = 60
@@ -145,9 +147,13 @@ if __name__ == "__main__":
 
     print("\nBenchmark complete.")
 
-    with open("baseline_results.csv", "w", newline="") as f:
+    name = sys.argv[1] if len(sys.argv) > 1 else "baseline"
+    os.makedirs("results", exist_ok=True)
+    path = f"results/{name}_results.csv"
+
+    with open(path, "w", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=["clients", "throughput", "avg_latency", "p95_latency", "total_ops"])
         writer.writeheader()
         writer.writerows(results)
 
-    print("Results saved to baseline_results.csv")
+    print(f"Results saved to {path}")

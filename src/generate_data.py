@@ -5,7 +5,7 @@ client = MongoClient("mongodb://localhost:27017")
 db = client["riu_db"]
 col = db["students"]
 
-col.drop()
+col.delete_many({})
 
 programs = ["CS", "SE", "EE"]
 statuses = ["Active", "Graduated", "Suspended"]

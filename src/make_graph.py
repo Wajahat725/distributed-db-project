@@ -1,7 +1,7 @@
 import csv
 import matplotlib.pyplot as plt
 
-with open("baseline_results.csv") as f:
+with open("results/baseline_results.csv") as f:
     rows = list(csv.DictReader(f))
 
 clients = [int(r["clients"]) for r in rows]

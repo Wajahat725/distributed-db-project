@@ -1,0 +1,48 @@
+services:
+  config1:
+    image: mongo:7.0
+    container_name: config1
+    command: mongod --configsvr --replSet cfgrs --port 27017 --bind_ip_all
+  config2:
+    image: mongo:7.0
+    container_name: config2
+    command: mongod --configsvr --replSet cfgrs --port 27017 --bind_ip_all
+  config3:
+    image: mongo:7.0
+    container_name: config3
+    command: mongod --configsvr --replSet cfgrs --port 27017 --bind_ip_all
+  shard1a:
+    image: mongo:7.0
+    container_name: shard1a
+    command: mongod --shardsvr --replSet shard1rs --port 27017 --bind_ip_all
+  shard1b:
+    image: mongo:7.0
+    container_name: shard1b
+    command: mongod --shardsvr --replSet shard1rs --port 27017 --bind_ip_all
+  shard1c:
+    image: mongo:7.0
+    container_name: shard1c
+    command: mongod --shardsvr --replSet shard1rs --port 27017 --bind_ip_all
+  shard2a:
+    image: mongo:7.0
+    container_name: shard2a
+    command: mongod --shardsvr --replSet shard2rs --port 27017 --bind_ip_all
+  shard2b:
+    image: mongo:7.0
+    container_name: shard2b
+    command: mongod --shardsvr --replSet shard2rs --port 27017 --bind_ip_all
+  shard2c:
+    image: mongo:7.0
+    container_name: shard2c
+    command: mongod --shardsvr --replSet shard2rs --port 27017 --bind_ip_all
+  mongos:
+    image: mongo:7.0
+    container_name: mongos
+    command: mongos --configdb cfgrs/config1:27017,config2:27017,config3:27017 --port 27017 --bind_ip_all
+    ports:
+      - "27017:27017"
+    depends_on:
+      - config1
+      - config2
+      - config3
+    restart: on-failure

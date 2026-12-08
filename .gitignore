@@ -1,5 +1,12 @@
 data-baseline/
-*.csv
+distributed-db-project/
 __pycache__/
 *.pyc
-distributed-db-project/
+venv/
+.venv/
+.env
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
