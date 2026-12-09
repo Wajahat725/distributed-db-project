@@ -40,9 +40,9 @@ services:
     container_name: mongos
     command: mongos --configdb cfgrs/config1:27017,config2:27017,config3:27017 --port 27017 --bind_ip_all
     ports:
-      - "27017:27017"
+    - "27017:27017"
     depends_on:
-      - config1
-      - config2
-      - config3
+    - config1
+    - config2
+    - config3
     restart: on-failure

@@ -41,4 +41,4 @@ sh.addShardToZone("shard2rs", "LF");
 sh.updateZoneKeyRange("riu_db.students", {campus: "M", sid: MinKey()}, {campus: "M", sid: MaxKey()}, "M");
 sh.updateZoneKeyRange("riu_db.students", {campus: "L", sid: MinKey()}, {campus: "L", sid: MaxKey()}, "LF");
 sh.updateZoneKeyRange("riu_db.students", {campus: "F", sid: MinKey()}, {campus: "F", sid: MaxKey()}, "LF");
-sh.status()
+sh.status()'
