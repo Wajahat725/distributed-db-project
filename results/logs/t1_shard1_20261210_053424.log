@@ -1,0 +1,13 @@
+Shard 1 primary: shard1a
+05:34:25.291 writer started: campus=M, duration=45s, w=majority
+05:34:35.018 killing shard1a
+05:35:10.398 writer finished
+{
+  "attempted": 10604,
+  "acknowledged": 10604,
+  "errors": 0,
+  "stored": 10604,
+  "acknowledged_but_lost": 0,
+  "longest_pause_seconds": 5.28,
+  "pause_started_at": "05:34:35.185"
+}

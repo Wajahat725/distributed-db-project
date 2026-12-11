@@ -1,0 +1,18 @@
+=== w=1: isolating shard 1 PRIMARY (shard1a) for 20s ===
+06:14:10 disconnect shard1a from mongodb_project_default
+06:14:30 reconnected shard1a
+Writer Output:
+Writing with 1 for 35 seconds...
+{"run": "t2_w1_1796865244", "w": "1", "tried": 40, "acknowledged": 39, "errors": 1}
+Waiting 30 seconds for replication to catch up...
+w=1: documents that survived after reconnect = 39
+
+=== w=majority: isolating shard 1 PRIMARY (shard1b) for 20s ===
+06:15:17 disconnect shard1b from mongodb_project_default
+06:15:38 reconnected shard1b
+Writer Output:
+Writing with majority for 35 seconds...
+{"run": "t2_wmajority_1796865311", "w": "majority", "tried": 35, "acknowledged": 34, "errors": 1}
+Waiting 30 seconds for replication to catch up...
+w=majority: documents that survived after reconnect = 34
+

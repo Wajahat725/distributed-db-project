@@ -1,0 +1,36 @@
+=== w=1: isolating shard 1 primary shard1b for 30s ===
+06:00:40 disconnect shard1b from mongodb_project_default
+06:01:10 reconnected shard1b
+Writer Output:
+[direct: mongos] riu_db> 
+[direct: mongos] riu_db> 
+[direct: mongos] riu_db> 
+[direct: mongos] riu_db> 
+[direct: mongos] riu_db> Invalid REPL keyword
+[direct: mongos] riu_db> 
+[direct: mongos] riu_db> 
+[direct: mongos] riu_db> 
+[direct: mongos] riu_db> | | | | | | | | | | | | | | 
+[direct: mongos] riu_db> {"run":"t2_w1_1796864433","w":"1","tried":100,"acknowledged":100,"errors":0}
+
+Waiting 30 seconds for replication to catch up...
+w=1: documents that survived after reconnect = 0
+
+=== w=majority: isolating shard 1 primary shard1a for 30s ===
+06:02:25 disconnect shard1a from mongodb_project_default
+06:02:56 reconnected shard1a
+Writer Output:
+[direct: mongos] riu_db> 
+[direct: mongos] riu_db> 
+[direct: mongos] riu_db> 
+[direct: mongos] riu_db> 
+[direct: mongos] riu_db> Invalid REPL keyword
+[direct: mongos] riu_db> 
+[direct: mongos] riu_db> 
+[direct: mongos] riu_db> 
+[direct: mongos] riu_db> | | | | | | | | | | | | | | 
+[direct: mongos] riu_db> {"run":"t2_wmajority_1796864539","w":"majority","tried":100,"acknowledged":100,"errors":0}
+
+Waiting 30 seconds for replication to catch up...
+w=majority: documents that survived after reconnect = 0
+

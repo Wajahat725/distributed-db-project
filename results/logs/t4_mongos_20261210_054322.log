@@ -1,0 +1,11 @@
+Before: query through mongos
+110504
+Killing mongos (the only router)
+ Container mongos Killing 
+ Container mongos Killed 
+During outage: same query
+pymongo.errors.ServerSelectionTimeoutError: localhost:27017: [Errno 111] Connection refused (configured timeouts: socketTimeoutMS: 20000.0ms, connectTimeoutMS: 20000.0ms), Timeout: 3.0s, Topology Description: <TopologyDescription id: 6b19f5ab51dd2975ae0c5665, topology_type: Unknown, servers: [<ServerDescription ('localhost', 27017) server_type: Unknown, rtt: None, error=AutoReconnect('localhost:27017: [Errno 111] Connection refused (configured timeouts: socketTimeoutMS: 20000.0ms, connectTimeoutMS: 20000.0ms)')>]>
+Restarting mongos
+ Container mongos Starting 
+ Container mongos Started 
+110504

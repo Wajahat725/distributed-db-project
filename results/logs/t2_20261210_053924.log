@@ -1,0 +1,32 @@
+=== w=1: isolating shard 1 primary shard1a for 35s ===
+05:39:30 disconnect shard1a from mongodb_project_default
+05:40:06 reconnected shard1a
+shard1rs [direct: primary] test> 
+shard1rs [direct: primary] test> 
+shard1rs [direct: primary] test> 
+shard1rs [direct: primary] test> 
+shard1rs [direct: primary] test> Invalid REPL keyword
+shard1rs [direct: primary] test> 
+shard1rs [direct: primary] test> 
+shard1rs [direct: primary] test> 
+shard1rs [direct: primary] test> 
+shard1rs [direct: primary] test> | | | | | | | | | | | | | | | | | | | {"run":"t2_w1_1796863164","w":"1","tried":100,"acknowledged":36,"errors":64}
+
+w=1: documents that survived after reconnect = 0
+
+=== w=majority: isolating shard 1 primary shard1c for 35s ===
+05:40:38 disconnect shard1c from mongodb_project_default
+05:41:13 reconnected shard1c
+shard1rs [direct: primary] test> 
+shard1rs [direct: primary] test> 
+shard1rs [direct: primary] test> 
+shard1rs [direct: primary] test> 
+shard1rs [direct: primary] test> Invalid REPL keyword
+shard1rs [direct: primary] test> 
+shard1rs [direct: primary] test> 
+shard1rs [direct: primary] test> 
+shard1rs [direct: primary] test> 
+shard1rs [direct: primary] test> | | | | | | | | | | | | | | | | | | | {"run":"t2_wmajority_1796863231","w":"majority","tried":100,"acknowledged":36,"errors":64}
+
+w=majority: documents that survived after reconnect = 0
+

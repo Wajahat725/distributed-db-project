@@ -1,0 +1,168 @@
+Before: query through mongos
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    from pymongo import MongoClient; print(MongoClient('mongodb://localhost:27017', serverSelectionTimeoutMS=3000)['riu_db']['students'].count_documents({'campus': 'M'}))
+                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/wajahat/.local/lib/python3.14/site-packages/pymongo/synchronous/collection.py", line 2156, in count_documents
+    return self._retryable_non_cursor_read(_cmd, session, _Op.COUNT)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/wajahat/.local/lib/python3.14/site-packages/pymongo/synchronous/collection.py", line 2170, in _retryable_non_cursor_read
+    return client._retryable_read(func, self._read_preference_for(s), s, operation)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/wajahat/.local/lib/python3.14/site-packages/pymongo/synchronous/mongo_client.py", line 2149, in _retryable_read
+    return self._retry_internal(
+           ~~~~~~~~~~~~~~~~~~~~^
+        func,
+        ^^^^^
+    ...<10 lines>...
+        conn_mgr=conn_mgr,
+        ^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/wajahat/.local/lib/python3.14/site-packages/pymongo/_csot.py", line 136, in csot_wrapper
+    return func(self, *args, **kwargs)
+  File "/home/wajahat/.local/lib/python3.14/site-packages/pymongo/synchronous/mongo_client.py", line 2109, in _retry_internal
+    ).run()
+      ~~~^^
+  File "/home/wajahat/.local/lib/python3.14/site-packages/pymongo/synchronous/mongo_client.py", line 2917, in run
+    res = self._read() if self._is_read else self._write()
+          ~~~~~~~~~~^^
+  File "/home/wajahat/.local/lib/python3.14/site-packages/pymongo/synchronous/mongo_client.py", line 3109, in _read
+    self._server = self._get_server()
+                   ~~~~~~~~~~~~~~~~^^
+  File "/home/wajahat/.local/lib/python3.14/site-packages/pymongo/synchronous/mongo_client.py", line 3063, in _get_server
+    return self._client._select_server(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self._server_selector,
+        ^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+        operation_id=self._operation_id,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/wajahat/.local/lib/python3.14/site-packages/pymongo/synchronous/mongo_client.py", line 1962, in _select_server
+    server = topology.select_server(
+        server_selector,
+    ...<2 lines>...
+        operation_id=operation_id,
+    )
+  File "/home/wajahat/.local/lib/python3.14/site-packages/pymongo/synchronous/topology.py", line 305, in select_server
+    server = self._select_server(
+        selector,
+    ...<4 lines>...
+        operation_id=operation_id,
+    )
+  File "/home/wajahat/.local/lib/python3.14/site-packages/pymongo/synchronous/topology.py", line 279, in _select_server
+    servers = self.select_servers(
+        selector,
+    ...<4 lines>...
+        deprioritized_servers,
+    )
+  File "/home/wajahat/.local/lib/python3.14/site-packages/pymongo/synchronous/topology.py", line 196, in select_servers
+    server_descriptions = self._select_servers_loop(
+        selector,
+    ...<4 lines>...
+        deprioritized_servers=deprioritized_servers,
+    )
+  File "/home/wajahat/.local/lib/python3.14/site-packages/pymongo/synchronous/topology.py", line 244, in _select_servers_loop
+    raise ServerSelectionTimeoutError(
+    ...<2 lines>...
+    )
+pymongo.errors.ServerSelectionTimeoutError: localhost:27017: [Errno 104] Connection reset by peer (configured timeouts: socketTimeoutMS: 20000.0ms, connectTimeoutMS: 20000.0ms), Timeout: 3.0s, Topology Description: <TopologyDescription id: 6b19ec918351c92599ceb203, topology_type: Unknown, servers: [<ServerDescription ('localhost', 27017) server_type: Unknown, rtt: None, error=AutoReconnect('localhost:27017: [Errno 104] Connection reset by peer (configured timeouts: socketTimeoutMS: 20000.0ms, connectTimeoutMS: 20000.0ms)')>]>
+Killing mongos (the only router)
+ Container mongos Killing 
+ Container mongos Killed 
+During outage: same query
+pymongo.errors.ServerSelectionTimeoutError: localhost:27017: [Errno 111] Connection refused (configured timeouts: socketTimeoutMS: 20000.0ms, connectTimeoutMS: 20000.0ms), Timeout: 3.0s, Topology Description: <TopologyDescription id: 6b19ec9830c0f5476ca67187, topology_type: Unknown, servers: [<ServerDescription ('localhost', 27017) server_type: Unknown, rtt: None, error=AutoReconnect('localhost:27017: [Errno 111] Connection refused (configured timeouts: socketTimeoutMS: 20000.0ms, connectTimeoutMS: 20000.0ms)')>]>
+Restarting mongos
+ Container config3 Starting 
+ Container config2 Starting 
+ Container config1 Starting 
+ Container config3 Started 
+ Container config2 Started 
+ Container config1 Started 
+ Container mongos Starting 
+ Container mongos Started 
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    from pymongo import MongoClient; print(MongoClient('mongodb://localhost:27017', serverSelectionTimeoutMS=5000)['riu_db']['students'].count_documents({'campus': 'M'}))
+                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/wajahat/.local/lib/python3.14/site-packages/pymongo/synchronous/collection.py", line 2156, in count_documents
+    return self._retryable_non_cursor_read(_cmd, session, _Op.COUNT)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/wajahat/.local/lib/python3.14/site-packages/pymongo/synchronous/collection.py", line 2170, in _retryable_non_cursor_read
+    return client._retryable_read(func, self._read_preference_for(s), s, operation)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/wajahat/.local/lib/python3.14/site-packages/pymongo/synchronous/mongo_client.py", line 2149, in _retryable_read
+    return self._retry_internal(
+           ~~~~~~~~~~~~~~~~~~~~^
+        func,
+        ^^^^^
+    ...<10 lines>...
+        conn_mgr=conn_mgr,
+        ^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/wajahat/.local/lib/python3.14/site-packages/pymongo/_csot.py", line 136, in csot_wrapper
+    return func(self, *args, **kwargs)
+  File "/home/wajahat/.local/lib/python3.14/site-packages/pymongo/synchronous/mongo_client.py", line 2109, in _retry_internal
+    ).run()
+      ~~~^^
+  File "/home/wajahat/.local/lib/python3.14/site-packages/pymongo/synchronous/mongo_client.py", line 2917, in run
+    res = self._read() if self._is_read else self._write()
+          ~~~~~~~~~~^^
+  File "/home/wajahat/.local/lib/python3.14/site-packages/pymongo/synchronous/mongo_client.py", line 3123, in _read
+    return self._run_read_func(conn, read_pref)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/wajahat/.local/lib/python3.14/site-packages/pymongo/synchronous/mongo_client.py", line 3132, in _run_read_func
+    return self._func(self._session, self._server, conn, read_pref)  # type: ignore
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/wajahat/.local/lib/python3.14/site-packages/pymongo/synchronous/collection.py", line 2151, in _cmd
+    result = self._aggregate_one_result(conn, read_preference, cmd, collation, session)
+  File "/home/wajahat/.local/lib/python3.14/site-packages/pymongo/synchronous/collection.py", line 2007, in _aggregate_one_result
+    result = self._command(
+        conn,
+    ...<6 lines>...
+        session=session,
+    )
+  File "/home/wajahat/.local/lib/python3.14/site-packages/pymongo/synchronous/collection.py", line 609, in _command
+    return conn.command(
+           ~~~~~~~~~~~~^
+        self._database.name,
+        ^^^^^^^^^^^^^^^^^^^^
+    ...<12 lines>...
+        user_fields=user_fields,
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/wajahat/.local/lib/python3.14/site-packages/pymongo/synchronous/helpers.py", line 50, in inner
+    return func(*args, **kwargs)
+  File "/home/wajahat/.local/lib/python3.14/site-packages/pymongo/synchronous/pool.py", line 286, in command
+    return run_command(
+        self,
+    ...<17 lines>...
+        write_concern=write_concern,
+    )
+  File "/home/wajahat/.local/lib/python3.14/site-packages/pymongo/synchronous/command_runner.py", line 444, in run_command
+    docs, _, _ = _run_command(
+                 ~~~~~~~~~~~~^
+        conn,
+        ^^^^^
+    ...<16 lines>...
+        set_conn_more_to_come=True,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/wajahat/.local/lib/python3.14/site-packages/pymongo/synchronous/command_runner.py", line 214, in _run_command
+    helpers_shared._check_command_response(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        response_doc,
+        ^^^^^^^^^^^^^
+    ...<3 lines>...
+        pool_opts=pool_opts,
+        ^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/wajahat/.local/lib/python3.14/site-packages/pymongo/helpers_shared.py", line 327, in _check_command_response
+    raise OperationFailure(errmsg, code, response, max_wire_version)
+pymongo.errors.OperationFailure: Could not find host matching read preference { mode: "primary" } for set shard1rs, full error: {'ok': 0.0, 'errmsg': 'Could not find host matching read preference { mode: "primary" } for set shard1rs', 'code': 133, 'codeName': 'FailedToSatisfyReadPreference', '$clusterTime': {'clusterTime': Timestamp(1796865694, 17), 'signature': {'hash': b'\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', 'keyId': 0}}, 'operationTime': Timestamp(1796865694, 17)}

@@ -1,0 +1,18 @@
+=== w=1: isolating shard 1 PRIMARY () for 20s ===
+05:57:24 disconnect  from 
+05:57:44 reconnected 
+Writer Output:
+Writing with 1 for 35 seconds...
+{"run": "t2_w1_1796864238", "w": "1", "tried": 3, "acknowledged": 0, "errors": 3}
+Waiting 30 seconds for replication to catch up...
+w=1: documents that survived after reconnect = 
+
+=== w=majority: isolating shard 1 PRIMARY () for 20s ===
+05:58:56 disconnect  from 
+05:59:16 reconnected 
+Writer Output:
+Writing with majority for 35 seconds...
+{"run": "t2_wmajority_1796864331", "w": "majority", "tried": 3, "acknowledged": 0, "errors": 3}
+Waiting 30 seconds for replication to catch up...
+w=majority: documents that survived after reconnect = 
+
